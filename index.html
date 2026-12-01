@@ -121,6 +121,13 @@ footer a{color:#cdd9e3;text-decoration:none}
 .wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#063d1b;display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 8px 22px rgba(0,0,0,.28);z-index:60}
 .disc{font-size:.8rem;color:#7f93a4}
 @media(max-width:767px){.hero h1{font-size:2rem}}
+/* carrusel del doctor: controles siempre visibles sobre fotos claras */
+#drCarousel .carousel-control-prev,#drCarousel .carousel-control-next{width:14%;opacity:1}
+#drCarousel .carousel-control-prev-icon,#drCarousel .carousel-control-next-icon{width:2rem;height:2rem;background-color:rgba(11,31,61,.55);border-radius:50%;background-size:1rem;padding:.9rem}
+#drCarousel .carousel-indicators{margin-bottom:.4rem}
+#drCarousel .carousel-indicators [data-bs-target]{width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid rgba(11,31,61,.6);opacity:.65;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+#drCarousel .carousel-indicators .active{opacity:1;background:var(--teal,#1f8a8a)}
+#drCarousel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;background:linear-gradient(to top,rgba(0,0,0,.28),transparent);pointer-events:none;border-radius:0 0 14px 14px}
 </style>
 </head>
 <body>
@@ -163,7 +170,7 @@ footer a{color:#cdd9e3;text-decoration:none}
       </div>
       <div class="col-lg-5">
         <div class="hero-card p-4">
-          <div id="drCarousel" class="carousel slide carousel-fade rounded-4 overflow-hidden shadow-sm mb-3" data-bs-ride="carousel" data-bs-interval="3500">
+          <div id="drCarousel" class="carousel slide carousel-fade rounded-4 overflow-hidden shadow-sm mb-3" data-bs-ride="carousel" data-bs-interval="30000" data-bs-touch="true">
             <div class="carousel-indicators">
               <button type="button" data-bs-target="#drCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Dr. Cantú portrait"></button>
               <button type="button" data-bs-target="#drCarousel" data-bs-slide-to="1" aria-label="Operating"></button>
