@@ -441,25 +441,30 @@ footer a{color:#cdd9e3;text-decoration:none}
 <a href="https://wa.me/5218119839512?text=Hi%20Dr.%20Cant%C3%BA%2C%20I%27d%20like%20information%20about%20endometriosis%20surgery.%20%5BLP-endomx%5D" target="_blank" class="wa-float" title="WhatsApp" data-cta-location="float"><i class="fab fa-whatsapp"></i></a>
 
 <script>
-// Capture gclid/gbraid/wbraid and append to every WhatsApp link so Ads attribution survives into the chat.
+// Capture gclid/gbraid/wbraid and append [gid:<id>] (+ [gtype:b|w]) to every WhatsApp link,
+// same format as drcesarcantu.com main.js, so Brisa and offline conversions read it (22-dic-2026).
 (function(){
   try{
     var p=new URLSearchParams(location.search);
-    var keys=['gclid','gbraid','wbraid'];
-    var found='';
-    for(var i=0;i<keys.length;i++){ if(p.get(keys[i])){ found=keys[i]+'='+p.get(keys[i]); break; } }
-    if(found){ try{ localStorage.setItem('ad_click',found); }catch(e){} }
-    else { try{ found=localStorage.getItem('ad_click')||''; }catch(e){} }
-    if(found){
+    var tipos={gclid:'',gbraid:'b',wbraid:'w'};
+    var id='', tipo='';
+    for(var k in tipos){ if(p.get(k)){ id=p.get(k); tipo=tipos[k]; break; } }
+    if(id){ try{ localStorage.setItem('ad_click',JSON.stringify({id:id,t:tipo})); }catch(e){} }
+    else { try{ var g=JSON.parse(localStorage.getItem('ad_click')||'null'); if(g&&g.id){ id=g.id; tipo=g.t||''; } }catch(e){} }
+    if(id){
+      var ref=' [gid:'+id+']'+(tipo?' [gtype:'+tipo+']':'');
       document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
-        a.href += (a.href.indexOf('?')>-1?'%20':'?')+'';
-        a.href += encodeURIComponent(' ('+found+')');
+        try{
+          var u=new URL(a.href); var t=u.searchParams.get('text')||'';
+          if(t.indexOf('[gid:')!==-1) return;
+          a.href=u.origin+u.pathname+'?text='+encodeURIComponent(t+ref);
+        }catch(e){}
       });
     }
-    // Fire Google Ads Lead conversion on any WhatsApp click
+    // Fire Google Ads Lead conversion on any WhatsApp/phone click (same action as drcesarcantu.com)
     document.querySelectorAll('a[href*="wa.me"],a[href^="tel:"]').forEach(function(a){
       a.addEventListener('click',function(){
-        if(typeof gtag==='function'){ gtag('event','conversion',{'send_to':'AW-17294272912/Z1L4CPec'}); }
+        if(typeof gtag==='function'){ gtag('event','conversion',{'send_to':'AW-17294272912/Z1L4CPec7c0cEJDTxrZA'}); }
         if(typeof fbq==='function'){ fbq('track','Lead'); }
       });
     });
